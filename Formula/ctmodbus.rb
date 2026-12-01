@@ -7,6 +7,13 @@ class Ctmodbus < Formula
   sha256 "9166424014474a30cd0f9606ea274f2006d60b9b458ae890228398cd6eb036a7"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://github.com/ControlThings-io/homebrew-tools/releases/download/ctmodbus-1.0.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "30f0013090773dd4bdd8007386b3c61bea80ff8412f395074c31940122fd0f25"
+    sha256 cellar: :any,                 arm64_linux:  "37da14335288f7f97a8c78fdd72e3e98d96e43c15def45cc10c4e29335ebb69d"
+    sha256 cellar: :any,                 x86_64_linux: "2a1de28fe7568ee3908923f6a967ade6d4a9ac567ee9c7c847aff60d25cb60b2"
+  end
+
   depends_on "rust" => :build # for uv_build > maturin
   depends_on "python@3.15"
 
