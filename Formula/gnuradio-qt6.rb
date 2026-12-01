@@ -52,6 +52,9 @@ class GnuradioQt6 < Formula
   on_linux do
     depends_on "alsa-lib"
     depends_on "libunwind"
+    depends_on "libxkbcommon" # PyQt6.QtGui, when the linker keeps unused libraries
+    depends_on "mesa" # gr-qtgui links OpenGL
+    depends_on "zlib-ng-compat" # lxml, when the linker keeps unused libraries
   end
 
   conflicts_with "gnuradio", because: "both install the same files"
@@ -66,7 +69,7 @@ class GnuradioQt6 < Formula
   # * mako - grc/
   # * packaging - CMakeLists.txt
   # * pygccxml - gr-utils/blocktool/core/parseheader.py
-  # * pyyaml - grc/
+  # * pyyaml - grc/ and gnuradio.blocks (variable_save_restore.py)
   # * setuptools - gr-utils/modtool/cli/base.py
   #
   # PyQt6 is built here from the two pyqt6 resources instead of depending on
@@ -159,7 +162,7 @@ class GnuradioQt6 < Formula
 
     site_packages = Language::Python.site_packages(python3)
     venv = virtualenv_create(libexec/"venv", python3)
-    venv.pip_install resources.reject { |r| r.name.start_with?("pyqt6") }
+    venv.pip_install resources.reject { |r| r.name.start_with?("pyqt6") || r.name == "pyyaml" }
     ENV.prepend_create_path "PYTHONPATH", venv.root/site_packages
 
     # Build PyQt6 with only the Qt modules that GNU Radio uses (see the
@@ -167,12 +170,16 @@ class GnuradioQt6 < Formula
     # adds it to the virtualenv and to Homebrew's python3, after site-packages,
     # so a full `pyqt` install takes precedence when present. No plugins are
     # built (they need QtDesigner and QtQml), and no dbus-python support.
+    # PyYAML goes in the same directory, because `from gnuradio import blocks`
+    # imports `yaml` and Homebrew's python3 must find it too.
     pyqt6_dir = libexec/"pyqt6"
     # PyQt6-sip goes first: pip's --target skips a package folder (PyQt6/)
     # that already exists, while sip-install adds its files next to it.
-    resource("pyqt6-sip").stage do
-      system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
-             "--target=#{pyqt6_dir}", "."
+    %w[pyqt6-sip pyyaml].each do |r|
+      resource(r).stage do
+        system python3, "-m", "pip", "install", *std_pip_args(prefix: false, build_isolation: true),
+               "--target=#{pyqt6_dir}", "."
+      end
     end
     pyqt6_modules = %w[QtCore QtGui QtWidgets QtSvg QtPrintSupport]
     resource("pyqt6").stage do
@@ -252,6 +259,8 @@ class GnuradioQt6 < Formula
     system "cmake", "--build", "build"
     system "cmake", "--install", "build"
     bin.children.reject(&:executable?).map(&:unlink)
+    # Windows-only DLL path helper, installed on every platform.
+    rm bin/"setup_gr.py"
 
     # Create a directory for Homebrew to put .pth files pointing to GNU Radio
     # plugins installed by other packages. An automatically-loaded module adds
@@ -267,7 +276,7 @@ class GnuradioQt6 < Formula
     pth_contents = "#{prefix}/#{site_packages}\nimport homebrew_gr_plugins\n"
     (venv.site_packages/"homebrew-gnuradio.pth").write pth_contents
 
-    # Let Homebrew's python3 find the minimal PyQt6 too, so generated Qt
+    # Let Homebrew's python3 find the minimal PyQt6 and PyYAML too, so
     # flowgraphs also run as `python3 flowgraph.py`.
     (prefix/site_packages/"homebrew-gnuradio-pyqt6.pth").write "#{opt_libexec}/pyqt6\n"
   end
