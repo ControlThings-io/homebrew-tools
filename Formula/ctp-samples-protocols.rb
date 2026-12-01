@@ -7,6 +7,8 @@ class CtpSamplesProtocols < Formula
 
   def install
     pkgshare.install Dir["*"]
+    # Make the sample files read-only, as Homebrew already does for bin/ and lib/.
+    pkgshare.glob("**/*").each { |f| f.chmod(f.stat.mode & ~0222) if f.file? && !f.symlink? }
   end
 
   def caveats
