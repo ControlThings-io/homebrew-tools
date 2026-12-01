@@ -7,6 +7,13 @@ class Ctserial < Formula
   sha256 "a6878fc5a6e6be6165a01d1ad9b901728fbf91458f9d2ef5af8d80e1149e6193"
   license "GPL-3.0-or-later"
 
+  bottle do
+    root_url "https://github.com/ControlThings-io/homebrew-tools/releases/download/ctserial-0.6.0"
+    sha256 cellar: :any, arm64_tahoe:  "ada41465df79bb7fc3d1f01dd3455207b5086e83e3e80a6e75637ad0d1228458"
+    sha256 cellar: :any, arm64_linux:  "57a262fd5fbb29a7f77411531e50da88475d3bc5ecef9163b57d299c522c45b9"
+    sha256 cellar: :any, x86_64_linux: "42ec1c46a48a91fd37423480d27aec6c898bdc387dac3e1d91c5f2c65ef28514"
+  end
+
   depends_on "rust" => :build # for uv_build > maturin
   depends_on "python@3.15"
 
