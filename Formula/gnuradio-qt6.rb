@@ -17,6 +17,13 @@ class GnuradioQt6 < Formula
     skip "Pinned to a commit on the main branch"
   end
 
+  bottle do
+    root_url "https://github.com/ControlThings-io/homebrew-tools/releases/download/gnuradio-qt6-3.11.0.0-git20261112"
+    sha256 cellar: :any, arm64_tahoe:  "6e24241a957d2e1c2c5feb2fa2dd274cdb281842425326a0382861de4c8c453c"
+    sha256 cellar: :any, arm64_linux:  "eaa7b61e8c59708eea411c29948449157655497e9a136acda60cd20c4761b8c2"
+    sha256 cellar: :any, x86_64_linux: "9e890eb183597df38418bb6876cc0cb4b09539d22a227b866768fe556d7663a9"
+  end
+
   depends_on "cmake" => :build
   depends_on "cppzmq" => :build
   depends_on "pkgconf" => :build
