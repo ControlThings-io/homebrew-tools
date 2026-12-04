@@ -12,6 +12,13 @@ class Rfcat < Formula
     strategy :github_latest
   end
 
+  bottle do
+    root_url "https://github.com/ControlThings-io/homebrew-tools/releases/download/rfcat-3.0.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "2f38a45a03d05db29ae96d9cc4376503668e2f0453a1cee15364cd7f9741894e"
+    sha256 cellar: :any,                 arm64_linux:  "c675ce30f2e695c74b6b7213507964308c55ee1fa7a872adfb4497da86605663"
+    sha256 cellar: :any,                 x86_64_linux: "65577132ce9f253cf59da6121f592a677e7e8c94107fb07ba88521a0000088c5"
+  end
+
   depends_on "libusb"
   depends_on "numpy"
   depends_on "python@3.15"
