@@ -13,6 +13,13 @@ class Greatfet < Formula
     skip "Bumped manually with the pygreat and firmware resources"
   end
 
+  bottle do
+    root_url "https://github.com/ControlThings-io/homebrew-tools/releases/download/greatfet-2026.0.0"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "a082724d846f060020508a6fb9ad6f9a3b485b66d5455ff93e483b9e907b3a5e"
+    sha256 cellar: :any,                 arm64_linux:  "0065259155d19a2086edcdb757cbd3ae6a541d21486d7e1f7a2fad74cecbdb85"
+    sha256 cellar: :any,                 x86_64_linux: "32d26c6c3e96392b212d7527a4b4c5938b74eed5e3b3be58e606ed7d2179a2b8"
+  end
+
   depends_on "libusb"
   depends_on "python@3.15"
 
