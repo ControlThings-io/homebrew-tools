@@ -7,6 +7,13 @@ class Urh < Formula
   sha256 "c9e2932bc0c7b155cfd9483c058b78d08b51c49cd041ab75a0f4a70fc6cce757"
   license "GPL-3.0-only"
 
+  bottle do
+    root_url "https://github.com/ControlThings-io/homebrew-tools/releases/download/urh-2.10.0"
+    sha256 cellar: :any, arm64_tahoe:  "0bf840dcd119fe7e291b9d040e73c3c618f9b136799ae4f7bedcd722f184f710"
+    sha256 cellar: :any, arm64_linux:  "4ad7cb303211fa1ab62b99639b3929312b508a53106f04128764028200ae40be"
+    sha256 cellar: :any, x86_64_linux: "453d3c52c6db92ab35a7632510b6fd45ac04352a09bd94697747f1c8895c816e"
+  end
+
   depends_on "pyqt-builder" => :build # sip-install, to build the minimal PyQt6 below
   depends_on "hackrf"
   depends_on "libbladerf"
